@@ -508,6 +508,56 @@
 
   svg.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+  /* LANDSCAPE MODE */
+  @media (orientation: landscape) {
+    body {
+      flex-direction: row;
+      align-items: stretch;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .level-container {
+      flex-direction: row;
+      flex: 1;
+      max-width: none;
+      padding: 8px 10px;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .level-row {
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+    }
+    .vbar-wrap {
+      width: 52px;
+      align-self: stretch;
+    }
+    .vbar { max-height: none; }
+    .center-col { flex: 1; gap: 8px; }
+    .circle-level-wrap {
+      flex: 1;
+      width: auto;
+      aspect-ratio: 1;
+      max-height: 100%;
+    }
+    .hbar { height: 52px; border-radius: 26px; }
+    .controls {
+      flex-direction: column;
+      justify-content: center;
+      width: auto;
+      max-width: none;
+      padding: 8px 12px;
+      gap: 6px;
+      margin-top: 0;
+      flex-shrink: 0;
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn-wrap { flex-direction: row; gap: 8px; align-items: center; }
+    .btn { width: 52px; height: 52px; font-size: 18px; }
+    .btn-label { font-size: 10px; width: 60px; }
+  }
+
   /* COLOR PANEL */
   .color-panel {
     position: fixed;
