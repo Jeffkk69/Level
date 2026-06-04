@@ -44,17 +44,14 @@ jobs:
             echo "No icon.png found, skipping icon generation"
           fi
 
-      - name: Add permissions, portrait lock, and full screen
+      - name: Add sensor permission
         run: |
           MANIFEST=android/app/src/main/AndroidManifest.xml
           sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />|' $MANIFEST
-          sed -i 's|android:exported="true"|android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"|' $MANIFEST
 
       - name: Enable full screen immersive mode
         run: |
           STYLES=android/app/src/main/res/values/styles.xml
-          # Inject fullscreen items into the existing AppTheme.NoActionBar style
-          sed -i 's|<style name="AppTheme.NoActionBar"|<style name="AppTheme.NoActionBar"|' $STYLES
           sed -i '/<style name="AppTheme.NoActionBar"/,/<\/style>/ s|<\/style>|    <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>\n    </style>|' $STYLES
 
       - name: Make Gradlew executable
