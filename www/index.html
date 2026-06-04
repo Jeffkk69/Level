@@ -800,7 +800,14 @@ function selectTheme(id) {
   colorGrid.querySelectorAll('.color-swatch').forEach(s => {
     s.classList.toggle('selected', s.dataset.id === id);
   });
+  try { localStorage.setItem('level_theme', id); } catch(e) {}
 }
+
+// Restore saved theme on load
+try {
+  const saved = localStorage.getItem('level_theme');
+  if (saved) selectTheme(saved);
+} catch(e) {}
 
 // Sensor / demo mode
 let usingRealSensor = false;
