@@ -53,7 +53,9 @@ jobs:
       - name: Enable full screen immersive mode
         run: |
           STYLES=android/app/src/main/res/values/styles.xml
-          sed -i 's|</resources>|    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>\n    </style>\n</resources>|' $STYLES
+          # Inject fullscreen items into the existing AppTheme.NoActionBar style
+          sed -i 's|<style name="AppTheme.NoActionBar"|<style name="AppTheme.NoActionBar"|' $STYLES
+          sed -i '/<style name="AppTheme.NoActionBar"/,/<\/style>/ s|<\/style>|    <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>\n    </style>|' $STYLES
 
       - name: Make Gradlew executable
         run: chmod +x android/gradlew
