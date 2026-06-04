@@ -2,13 +2,14 @@
   "appId": "com.precisionlevel.app",
   "appName": "Precision Level",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 0
+      "launchShowDuration": 0,
+      "backgroundColor": "#0a0c0f"
     }
   }
 }
