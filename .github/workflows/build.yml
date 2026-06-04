@@ -30,21 +30,18 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Generate app icons
-        run: npx @capacitor/assets generate --android
+      - name: Sync Capacitor
+        run: npx cap sync android
 
       - name: Add device motion permission to AndroidManifest
         run: |
           sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />|' android/app/src/main/AndroidManifest.xml
 
-      - name: Sync Capacitor
-        run: npx cap sync android
-
       - name: Make Gradlew executable
         run: chmod +x android/gradlew
 
       - name: Build debug APK
-        run: cd android && ./gradlew assembleDebug
+        run: cd android && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
