@@ -6,7 +6,8 @@ A precision spirit level app built with HTML/CSS/JS and packaged as an Android A
 
 | File | Purpose |
 |------|---------|
-| `index.html` | The full app |
+| `www/index.html` | The full app |
+| `icon.png` | App icon (1024×1024 PNG) — place in root folder |
 | `capacitor.config.json` | Capacitor app config |
 | `package.json` | Node dependencies |
 | `.github/workflows/build.yml` | GitHub Actions — auto builds APK on every push |
@@ -23,7 +24,7 @@ A precision spirit level app built with HTML/CSS/JS and packaged as an Android A
 
 ## App icon
 
-Place a **1024×1024 PNG** at `assets/icon.png` before pushing.  
+Place a **1024×1024 PNG** named `icon.png` in the **root** of the repo (same folder as `package.json`).  
 The build will auto-generate all Android icon sizes from it.
 
 ## Change app ID
