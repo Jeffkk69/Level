@@ -809,10 +809,26 @@ function onMotion(e) {
   const g = e.accelerationIncludingGravity || e.acceleration;
   if (!g) return;
   usingRealSensor = true;
-  const gx = g.x || 0, gy = g.y || 0, gz = g.z || 0;
+  let gx = g.x || 0, gy = g.y || 0, gz = g.z || 0;
   const mag = Math.sqrt(gx*gx + gy*gy + gz*gz) || 9.807;
-  const xAngle = Math.asin(Math.max(-1, Math.min(1, gx / mag))) * 180 / Math.PI;
-  const yAngle = Math.asin(Math.max(-1, Math.min(1, gy / mag))) * 180 / Math.PI;
+
+  // Remap axes based on current screen orientation angle
+  // so bubbles always behave correctly regardless of how phone is held
+  const angle = (screen.orientation && screen.orientation.angle != null)
+    ? screen.orientation.angle
+    : (window.orientation || 0);
+
+  let rx = gx, ry = gy;
+  if (angle === 90 || angle === -270) {
+    rx = -gy; ry = gx;
+  } else if (angle === -90 || angle === 270) {
+    rx = gy; ry = -gx;
+  } else if (angle === 180 || angle === -180) {
+    rx = -gx; ry = -gy;
+  }
+
+  const xAngle = Math.asin(Math.max(-1, Math.min(1, rx / mag))) * 180 / Math.PI;
+  const yAngle = Math.asin(Math.max(-1, Math.min(1, ry / mag))) * 180 / Math.PI;
   curX = xAngle - calibX;
   curY = yAngle - calibY;
   readG.textContent = mag.toFixed(3) + ' m/s²';
