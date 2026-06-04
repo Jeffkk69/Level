@@ -2,25 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=portrait">
-<meta name="screen-orientation" content="portrait">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Precision Level</title>
 <style>
-  /* System fonts - no external requests, works offline on Android */
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
 
   :root {
     --bg: #0a0c0f;
     --surface: #111518;
-    --bubble: rgba(255,255,255,0.25);
-    --bubble-shine: rgba(255,255,255,0.75);
-    --ring: rgba(255,255,255,0.25);
+    --bubble: rgba(255,255,255,0.18);
+    --bubble-shine: rgba(255,255,255,0.55);
+    --ring: rgba(255,255,255,0.15);
     --text: #e8edf2;
     --text-dim: rgba(232,237,242,0.45);
     --accent: #00d4a0;
     --accent2: #00a07a;
-    --level-bg: #1a6b52;
-    --level-bg2: #0e4535;
-    --level-top: #22896a;
+    --level-bg: #0d2e27;
+    --level-bg2: #091f1b;
     --bad: #ff4757;
     --warn: #ffa502;
     --good: #00d4a0;
@@ -31,43 +29,43 @@
   /* THEMES */
   [data-theme="ocean"] {
     --accent: #00b4d8; --accent2: #0077a8;
-    --level-bg: #1a5a7a; --level-bg2: #0e3a52; --level-top: #2272a0;
+    --level-bg: #0d1f2e; --level-bg2: #091520;
     --good: #00b4d8;
   }
   [data-theme="amber"] {
     --accent: #ffb347; --accent2: #e08000;
-    --level-bg: #7a4a10; --level-bg2: #52300a; --level-top: #9a6018;
+    --level-bg: #2a1a05; --level-bg2: #1a1005;
     --good: #ffb347;
   }
   [data-theme="violet"] {
     --accent: #c77dff; --accent2: #8a2be2;
-    --level-bg: #4a2080; --level-bg2: #2e1055; --level-top: #6030a8;
+    --level-bg: #1a0a2e; --level-bg2: #110520;
     --good: #c77dff;
   }
   [data-theme="crimson"] {
     --accent: #ff4d6d; --accent2: #c1121f;
-    --level-bg: #7a1525; --level-bg2: #500d18; --level-top: #9a1e30;
+    --level-bg: #2a0a0f; --level-bg2: #1a060a;
     --good: #ff4d6d;
   }
   [data-theme="arctic"] {
     --bg: #f0f4f8; --surface: #e2eaf2; --text: #1a2535;
     --text-dim: rgba(26,37,53,0.45); --btn-bg: rgba(0,0,0,0.06);
-    --btn-border: rgba(0,0,0,0.12); --ring: rgba(0,0,0,0.15);
-    --bubble: rgba(255,255,255,0.6); --bubble-shine: rgba(255,255,255,0.95);
+    --btn-border: rgba(0,0,0,0.12); --ring: rgba(0,0,0,0.1);
+    --bubble: rgba(0,0,0,0.12); --bubble-shine: rgba(255,255,255,0.8);
     --accent: #2196f3; --accent2: #1565c0;
-    --level-bg: #6aaee8; --level-bg2: #4a8fd0; --level-top: #82bef0;
+    --level-bg: #c5d8ee; --level-bg2: #b0cae4;
     --good: #2196f3;
   }
   [data-theme="night"] {
     --accent: #39ff14; --accent2: #29b30f;
-    --level-bg: #1a5010; --level-bg2: #0e3208; --level-top: #226614;
+    --level-bg: #0a1a0a; --level-bg2: #060f06;
     --good: #39ff14;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   body {
-    font-family: 'Inter', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+    font-family: 'Rajdhani', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100dvh;
@@ -125,10 +123,10 @@
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--text-dim);
-    font-family: 'Roboto Mono', 'Courier New', monospace;
+    font-family: 'Share Tech Mono', monospace;
   }
   .readout-value {
-    font-family: 'Roboto Mono', 'Courier New', monospace;
+    font-family: 'Share Tech Mono', monospace;
     font-size: 18px;
     font-weight: 400;
     color: var(--text);
@@ -147,7 +145,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 16px 0;
+    padding: 12px 20px 0;
     gap: 10px;
     min-height: 0;
   }
@@ -163,7 +161,7 @@
 
   /* VERTICAL BAR */
   .vbar-wrap {
-    width: 70px;
+    width: 52px;
     flex-shrink: 0;
     align-self: stretch;
     display: flex;
@@ -172,90 +170,42 @@
     justify-content: center;
   }
   .vbar {
-    width: 64px;
+    width: 46px;
     flex: 1;
-    max-height: 320px;
-    border-radius: 32px;
-    background:
-      linear-gradient(to right, rgba(0,0,0,0.35) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.35) 100%),
-      linear-gradient(to bottom, var(--level-top) 0%, var(--level-bg) 40%, var(--level-bg2) 100%);
-    border: 2px solid rgba(255,255,255,0.25);
+    max-height: 300px;
+    border-radius: 23px;
+    background: var(--level-bg);
+    border: 1.5px solid rgba(255,255,255,0.08);
     position: relative;
     overflow: hidden;
-    box-shadow:
-      inset 3px 0 8px rgba(0,0,0,0.5),
-      inset -3px 0 8px rgba(0,0,0,0.5),
-      inset 0 4px 12px rgba(0,0,0,0.4),
-      inset 0 -4px 12px rgba(0,0,0,0.4),
-      2px 4px 16px rgba(0,0,0,0.6),
-      0 0 0 1px rgba(0,0,0,0.4);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
   }
-  /* top shine strip */
-  .vbar::before {
+  .vbar::before, .vbar::after {
     content: '';
     position: absolute;
-    left: 25%; right: 25%;
-    top: 6px; height: 35%;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.18), transparent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1;
+    left: 8px; right: 8px;
+    height: 1px;
+    background: var(--ring);
   }
-  /* center tick marks via box-shadow on a pseudo */
-  .vbar::after {
-    content: '';
-    position: absolute;
-    left: 4px; right: 4px;
-    top: calc(50% - 28px);
-    height: 2px;
-    background: rgba(255,255,255,0.35);
-    border-radius: 1px;
-    box-shadow: 0 56px 0 rgba(255,255,255,0.35);
-    z-index: 2;
-  }
+  .vbar::before { top: 33.3%; }
+  .vbar::after { top: 66.6%; }
   .vbar-bubble {
     position: absolute;
-    width: 56px; height: 56px;
+    width: 42px; height: 42px;
     border-radius: 50%;
     left: 50%; transform: translate(-50%, -50%);
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.4) 25%, rgba(200,220,210,0.15) 55%, rgba(0,0,0,0.3) 100%);
-    box-shadow:
-      0 6px 20px rgba(0,0,0,0.7),
-      0 2px 6px rgba(0,0,0,0.5),
-      inset 0 -4px 8px rgba(0,0,0,0.3),
-      inset 2px 3px 6px rgba(255,255,255,0.6);
-    transition: background 0.3s, box-shadow 0.3s;
+    background: radial-gradient(circle at 38% 35%, var(--bubble-shine), var(--bubble) 60%, transparent);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5), inset 0 1px 3px rgba(255,255,255,0.3);
+    transition: top 0.08s linear;
     top: 50%;
     display: flex; align-items: center; justify-content: center;
-    z-index: 3;
-  }
-  .vbar-bubble.leveled {
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.95) 0%, rgba(180,255,220,0.7) 30%, var(--good) 70%, rgba(0,80,50,0.5) 100%);
-    box-shadow:
-      0 0 20px var(--good),
-      0 6px 20px rgba(0,0,0,0.5),
-      inset 0 -4px 8px rgba(0,100,60,0.4),
-      inset 2px 3px 6px rgba(255,255,255,0.7);
-  }
-
-  /* CENTER COLUMN */
-  .center-col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    min-height: 0;
-    align-self: stretch;
-    justify-content: center;
   }
 
   /* CIRCULAR LEVEL */
   .circle-level-wrap {
-    width: 100%;
+    flex: 1;
     aspect-ratio: 1;
+    max-width: 300px;
     position: relative;
     align-self: center;
   }
@@ -263,28 +213,11 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background:
-      radial-gradient(ellipse at 50% 35%, var(--level-top) 0%, var(--level-bg) 45%, var(--level-bg2) 100%);
-    border: 2px solid rgba(255,255,255,0.25);
+    background: radial-gradient(ellipse at 50% 30%, var(--level-bg) 0%, var(--level-bg2) 100%);
+    border: 1.5px solid rgba(255,255,255,0.08);
     position: relative;
     overflow: hidden;
-    box-shadow:
-      inset 0 8px 24px rgba(0,0,0,0.55),
-      inset 0 -4px 16px rgba(0,0,0,0.3),
-      inset 6px 0 18px rgba(0,0,0,0.3),
-      inset -6px 0 18px rgba(0,0,0,0.3),
-      4px 8px 32px rgba(0,0,0,0.7),
-      0 0 0 1px rgba(0,0,0,0.4);
-  }
-  /* rim highlight */
-  .circle-level::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 40% 20%, rgba(255,255,255,0.18) 0%, transparent 55%);
-    pointer-events: none;
-    z-index: 1;
+    box-shadow: inset 0 4px 20px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.4);
   }
   /* Rings */
   .ring {
@@ -317,50 +250,31 @@
     border-top: 12px solid var(--accent);
     filter: drop-shadow(0 0 4px var(--accent));
   }
+  /* Bubble */
   .circle-bubble {
     position: absolute;
     width: 72px; height: 72px;
     border-radius: 50%;
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 22%, rgba(200,225,215,0.15) 50%, rgba(0,0,0,0.35) 100%);
-    box-shadow:
-      0 8px 28px rgba(0,0,0,0.75),
-      0 3px 8px rgba(0,0,0,0.5),
-      inset 0 -6px 12px rgba(0,0,0,0.35),
-      inset 3px 4px 10px rgba(255,255,255,0.65);
+    background: radial-gradient(circle at 35% 32%, var(--bubble-shine), var(--bubble) 55%, transparent);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.6), inset 0 1px 4px rgba(255,255,255,0.35);
     transform: translate(-50%, -50%);
+    transition: left 0.08s linear, top 0.08s linear;
     left: 50%; top: 50%;
     pointer-events: none;
     display: flex; align-items: center; justify-content: center;
     flex-direction: column;
     gap: 2px;
-    z-index: 3;
-    transition: background 0.3s, box-shadow 0.3s;
-  }
-  .circle-bubble.leveled {
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.98) 0%, rgba(180,255,220,0.75) 28%, var(--good) 65%, rgba(0,80,50,0.55) 100%);
-    box-shadow:
-      0 0 32px var(--good),
-      0 8px 28px rgba(0,0,0,0.55),
-      inset 0 -6px 12px rgba(0,100,60,0.4),
-      inset 3px 4px 10px rgba(255,255,255,0.75);
   }
   .bubble-lbl {
-    font-family: 'Inter', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+    font-family: 'Rajdhani', sans-serif;
     font-size: 13px;
     font-weight: 700;
-    color: rgba(0,0,0,0.7);
+    color: rgba(0,0,0,0.85);
     line-height: 1;
-    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+    text-shadow: 0 1px 3px rgba(255,255,255,0.35);
     pointer-events: none;
     white-space: nowrap;
     letter-spacing: -0.02em;
-    transition: color 0.3s;
-  }
-  .leveled .bubble-lbl {
-    color: rgba(0,50,30,0.9);
-    text-shadow: 0 1px 3px rgba(255,255,255,0.6);
   }
   /* Level state glow */
   .level-glow {
@@ -377,71 +291,34 @@
   /* HORIZONTAL BAR */
   .hbar {
     width: 100%;
-    height: 68px;
-    border-radius: 34px;
-    background:
-      linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.4) 100%),
-      linear-gradient(to right, var(--level-top) 0%, var(--level-bg) 40%, var(--level-bg2) 100%);
-    border: 2px solid rgba(255,255,255,0.25);
+    height: 52px;
+    border-radius: 26px;
+    background: var(--level-bg);
+    border: 1.5px solid rgba(255,255,255,0.08);
     position: relative;
     overflow: hidden;
-    box-shadow:
-      inset 0 4px 10px rgba(0,0,0,0.55),
-      inset 0 -4px 10px rgba(0,0,0,0.55),
-      inset 4px 0 10px rgba(0,0,0,0.4),
-      inset -4px 0 10px rgba(0,0,0,0.4),
-      2px 6px 20px rgba(0,0,0,0.65),
-      0 0 0 1px rgba(0,0,0,0.4);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
     flex-shrink: 0;
   }
-  /* top shine strip */
-  .hbar::before {
+  .hbar::before, .hbar::after {
     content: '';
     position: absolute;
-    top: 4px; bottom: 60%;
-    left: 10%; right: 10%;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1;
+    top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--ring);
   }
-  /* center tick marks */
-  .hbar::after {
-    content: '';
-    position: absolute;
-    top: 4px; bottom: 4px;
-    left: calc(50% - 32px);
-    width: 2px;
-    background: rgba(255,255,255,0.35);
-    border-radius: 1px;
-    box-shadow: 64px 0 0 rgba(255,255,255,0.35);
-    z-index: 2;
-  }
+  .hbar::before { left: 33.3%; }
+  .hbar::after { left: 66.6%; }
   .hbar-bubble {
     position: absolute;
-    width: 62px; height: 62px;
+    width: 52px; height: 52px;
     border-radius: 50%;
     top: 50%; transform: translate(-50%, -50%);
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.4) 25%, rgba(200,220,210,0.15) 55%, rgba(0,0,0,0.3) 100%);
-    box-shadow:
-      0 6px 22px rgba(0,0,0,0.7),
-      0 2px 6px rgba(0,0,0,0.5),
-      inset 0 -5px 10px rgba(0,0,0,0.3),
-      inset 3px 4px 8px rgba(255,255,255,0.65);
-    transition: background 0.3s, box-shadow 0.3s;
+    background: radial-gradient(circle at 35% 32%, var(--bubble-shine), var(--bubble) 55%, transparent);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5), inset 0 1px 3px rgba(255,255,255,0.3);
+    transition: left 0.08s linear;
     left: 50%;
     display: flex; align-items: center; justify-content: center;
-    z-index: 3;
-  }
-  .hbar-bubble.leveled {
-    background:
-      radial-gradient(circle at 35% 28%, rgba(255,255,255,0.95) 0%, rgba(180,255,220,0.7) 30%, var(--good) 70%, rgba(0,80,50,0.5) 100%);
-    box-shadow:
-      0 0 22px var(--good),
-      0 6px 20px rgba(0,0,0,0.5),
-      inset 0 -5px 10px rgba(0,100,60,0.4),
-      inset 3px 4px 8px rgba(255,255,255,0.7);
   }
 
   /* BUTTONS */
@@ -451,111 +328,34 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 12px 16px 20px;
+    padding: 10px 20px 16px;
     flex-shrink: 0;
-    margin-top: auto;
-  }
-  .btn-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
   }
   .btn {
-    width: 64px; height: 64px;
+    width: 48px; height: 48px;
     border-radius: 50%;
-    border: none;
-    background:
-      radial-gradient(circle at 40% 32%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 40%, transparent 70%),
-      linear-gradient(to bottom, #2a2e35, #17191e);
+    border: 1.5px solid var(--btn-border);
+    background: var(--btn-bg);
     color: var(--text-dim);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
-    font-size: 22px;
-    transition: all 0.12s;
+    font-size: 18px;
+    transition: all 0.15s;
+    backdrop-filter: blur(4px);
     position: relative;
-    box-shadow:
-      0 6px 16px rgba(0,0,0,0.6),
-      0 2px 4px rgba(0,0,0,0.5),
-      inset 0 1px 0 rgba(255,255,255,0.15),
-      inset 0 -2px 4px rgba(0,0,0,0.4);
   }
-  .btn:active {
-    transform: scale(0.9) translateY(2px);
-    box-shadow:
-      0 2px 6px rgba(0,0,0,0.6),
-      inset 0 2px 6px rgba(0,0,0,0.5),
-      inset 0 -1px 0 rgba(255,255,255,0.08);
-  }
-  .btn:hover { color: var(--accent); }
-  .btn.active {
-    color: var(--accent);
-    box-shadow:
-      0 0 14px var(--accent)55,
-      0 6px 16px rgba(0,0,0,0.6),
-      inset 0 1px 0 rgba(255,255,255,0.12),
-      inset 0 -2px 4px rgba(0,0,0,0.4);
-  }
+  .btn:active { transform: scale(0.88); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px var(--accent)44; }
   .btn-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    position: absolute;
+    bottom: -18px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-dim);
     white-space: nowrap;
-    font-family: 'Roboto Mono', 'Courier New', monospace;
-  }
-
-  svg.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* LANDSCAPE MODE */
-  @media (orientation: landscape) {
-    body {
-      flex-direction: row;
-      align-items: stretch;
-      height: 100dvh;
-      overflow: hidden;
-    }
-    .level-container {
-      flex-direction: row;
-      flex: 1;
-      max-width: none;
-      padding: 8px 10px;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .level-row {
-      flex: 1;
-      flex-direction: row;
-      align-items: center;
-    }
-    .vbar-wrap {
-      width: 52px;
-      align-self: stretch;
-    }
-    .vbar { max-height: none; }
-    .center-col { flex: 1; gap: 8px; }
-    .circle-level-wrap {
-      flex: 1;
-      width: auto;
-      aspect-ratio: 1;
-      max-height: 100%;
-    }
-    .hbar { height: 52px; border-radius: 26px; }
-    .controls {
-      flex-direction: column;
-      justify-content: center;
-      width: auto;
-      max-width: none;
-      padding: 8px 12px;
-      gap: 6px;
-      margin-top: 0;
-      flex-shrink: 0;
-      border-left: 1px solid rgba(255,255,255,0.06);
-    }
-    .btn-wrap { flex-direction: row; gap: 8px; align-items: center; }
-    .btn { width: 52px; height: 52px; font-size: 18px; }
-    .btn-label { font-size: 10px; width: 60px; }
+    font-family: 'Share Tech Mono', monospace;
   }
 
   /* COLOR PANEL */
@@ -593,7 +393,7 @@
     text-transform: uppercase;
     color: var(--text-dim);
     margin-bottom: 20px;
-    font-family: 'Roboto Mono', 'Courier New', monospace;
+    font-family: 'Share Tech Mono', monospace;
   }
   .color-grid {
     display: grid;
@@ -656,13 +456,36 @@
 </head>
 <body data-theme="default">
 
-<!-- hidden readout values kept for JS, not displayed -->
-<span id="readX" style="display:none"></span>
-<span id="readY" style="display:none"></span>
-<span id="readA" style="display:none"></span>
-<span id="readG" style="display:none"></span>
-<span id="readGF" style="display:none"></span>
-<span id="statusDot" style="display:none"></span>
+<!-- HEADER -->
+<div class="header">
+  <span class="app-title">Precision Level</span>
+  <div class="status-dot" id="statusDot"></div>
+</div>
+
+<!-- READOUTS -->
+<div class="readouts">
+  <div class="readout">
+    <span class="readout-label">X-Axis</span>
+    <span class="readout-value" id="readX">0.00°</span>
+  </div>
+  <div class="readout center">
+    <span class="readout-label">Angle</span>
+    <span class="readout-value accent" id="readA">0.00°</span>
+  </div>
+  <div class="readout right">
+    <span class="readout-label">Gravity</span>
+    <span class="readout-value" id="readG">9.807 m/s²</span>
+  </div>
+  <div class="readout">
+    <span class="readout-label">Y-Axis</span>
+    <span class="readout-value" id="readY">0.00°</span>
+  </div>
+  <div class="readout center" style="opacity:0"></div>
+  <div class="readout right">
+    <span class="readout-label">G-Force</span>
+    <span class="readout-value" id="readGF">1.000 G</span>
+  </div>
+</div>
 
 <!-- MAIN LEVEL -->
 <div class="level-container">
@@ -673,56 +496,54 @@
         <div class="vbar-bubble" id="vBubble"><span class="bubble-lbl" id="vLbl">0.0°</span></div>
       </div>
     </div>
-    <!-- Circle + Horizontal bar stacked -->
-    <div class="center-col">
-      <div class="circle-level-wrap">
-        <div class="circle-level" id="circleLevel">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="ring ring-3"></div>
-          <div class="crosshair crosshair-h"></div>
-          <div class="crosshair crosshair-v"></div>
-          <div class="angle-marker"></div>
-          <div class="level-glow" id="levelGlow"></div>
-          <div class="circle-bubble" id="circleBubble">
-            <span class="bubble-lbl" id="cLblA">0.0°</span>
-            <span class="bubble-lbl" id="cLblXY" style="font-size:10px;opacity:0.75"></span>
-          </div>
+    <!-- Circle level -->
+    <div class="circle-level-wrap">
+      <div class="circle-level" id="circleLevel">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="crosshair crosshair-h"></div>
+        <div class="crosshair crosshair-v"></div>
+        <div class="angle-marker"></div>
+        <div class="level-glow" id="levelGlow"></div>
+        <div class="circle-bubble" id="circleBubble">
+          <span class="bubble-lbl" id="cLblA">0.0°</span>
+          <span class="bubble-lbl" id="cLblXY" style="font-size:10px;opacity:0.75"></span>
         </div>
       </div>
-      <!-- Horizontal bar -->
-      <div class="hbar" id="hbar">
-        <div class="hbar-bubble" id="hBubble"><span class="bubble-lbl" id="hLbl">0.0°</span></div>
-      </div>
     </div>
+  </div>
+  <!-- Horizontal bar -->
+  <div class="hbar" id="hbar">
+    <div class="hbar-bubble" id="hBubble"><span class="bubble-lbl" id="hLbl">0.0°</span></div>
   </div>
 </div>
 
 <!-- CONTROLS -->
 <div class="controls">
-  <div class="btn-wrap">
+  <div style="position:relative">
     <button class="btn" id="btnColor" title="Colors">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="btn-label">Theme</span>
     </button>
-    <span class="btn-label">Theme</span>
   </div>
-  <div class="btn-wrap">
+  <div style="position:relative">
     <button class="btn" id="btnCal" title="Calibrate">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="m4.93 4.93 2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+      <span class="btn-label">Calibrate</span>
     </button>
-    <span class="btn-label">Calibrate</span>
   </div>
-  <div class="btn-wrap">
+  <div style="position:relative">
     <button class="btn" id="btnReset" title="Reset">
       <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span class="btn-label">Reset</span>
     </button>
-    <span class="btn-label">Reset</span>
   </div>
-  <div class="btn-wrap">
+  <div style="position:relative">
     <button class="btn" id="btnSound" title="Sound">
       <svg class="icon" id="soundIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span class="btn-label">Sound</span>
     </button>
-    <span class="btn-label" id="soundLabel">Sound</span>
   </div>
 </div>
 
@@ -800,14 +621,7 @@ function selectTheme(id) {
   colorGrid.querySelectorAll('.color-swatch').forEach(s => {
     s.classList.toggle('selected', s.dataset.id === id);
   });
-  try { localStorage.setItem('level_theme', id); } catch(e) {}
 }
-
-// Restore saved theme on load
-try {
-  const saved = localStorage.getItem('level_theme');
-  if (saved) selectTheme(saved);
-} catch(e) {}
 
 // Sensor / demo mode
 let usingRealSensor = false;
@@ -816,26 +630,10 @@ function onMotion(e) {
   const g = e.accelerationIncludingGravity || e.acceleration;
   if (!g) return;
   usingRealSensor = true;
-  let gx = g.x || 0, gy = g.y || 0, gz = g.z || 0;
+  const gx = g.x || 0, gy = g.y || 0, gz = g.z || 0;
   const mag = Math.sqrt(gx*gx + gy*gy + gz*gz) || 9.807;
-
-  // Remap axes based on current screen orientation angle
-  // so bubbles always behave correctly regardless of how phone is held
-  const angle = (screen.orientation && screen.orientation.angle != null)
-    ? screen.orientation.angle
-    : (window.orientation || 0);
-
-  let rx = gx, ry = gy;
-  if (angle === 90 || angle === -270) {
-    rx = -gy; ry = gx;
-  } else if (angle === -90 || angle === 270) {
-    rx = gy; ry = -gx;
-  } else if (angle === 180 || angle === -180) {
-    rx = -gx; ry = -gy;
-  }
-
-  const xAngle = Math.asin(Math.max(-1, Math.min(1, rx / mag))) * 180 / Math.PI;
-  const yAngle = Math.asin(Math.max(-1, Math.min(1, ry / mag))) * 180 / Math.PI;
+  const xAngle = Math.asin(Math.max(-1, Math.min(1, gx / mag))) * 180 / Math.PI;
+  const yAngle = Math.asin(Math.max(-1, Math.min(1, gy / mag))) * 180 / Math.PI;
   curX = xAngle - calibX;
   curY = yAngle - calibY;
   readG.textContent = mag.toFixed(3) + ' m/s²';
@@ -880,47 +678,6 @@ document.addEventListener('mousemove', e => {
   demoTarget.y = -(e.clientY - cy) / cy * 35;
 });
 
-// Spring physics state
-const spring = {
-  // circle bubble
-  cx: 50, cy: 50, cvx: 0, cvy: 0,
-  // vbar bubble
-  vy: 50, vvy: 0,
-  // hbar bubble
-  hx: 50, hvx: 0,
-  // targets
-  tcx: 50, tcy: 50, tvy: 50, thx: 50
-};
-const STIFFNESS = 0.025;
-const DAMPING   = 0.88;
-
-function tickSpring() {
-  // Circle X
-  const cax = (spring.tcx - spring.cx) * STIFFNESS;
-  spring.cvx = spring.cvx * DAMPING + cax;
-  spring.cx += spring.cvx;
-  // Circle Y
-  const cay = (spring.tcy - spring.cy) * STIFFNESS;
-  spring.cvy = spring.cvy * DAMPING + cay;
-  spring.cy += spring.cvy;
-  // VBar
-  const vay = (spring.tvy - spring.vy) * STIFFNESS;
-  spring.vvy = spring.vvy * DAMPING + vay;
-  spring.vy += spring.vvy;
-  // HBar
-  const hax = (spring.thx - spring.hx) * STIFFNESS;
-  spring.hvx = spring.hvx * DAMPING + hax;
-  spring.hx += spring.hvx;
-
-  circleBubble.style.left = spring.cx + '%';
-  circleBubble.style.top  = spring.cy + '%';
-  vBubble.style.top  = spring.vy + '%';
-  hBubble.style.left = spring.hx + '%';
-
-  requestAnimationFrame(tickSpring);
-}
-tickSpring();
-
 function updateUI() {
   const ax = curX, ay = curY;
   const angle = Math.sqrt(ax*ax + ay*ay);
@@ -934,40 +691,37 @@ function updateUI() {
   // Status
   statusDot.className = 'status-dot' + (isLevel ? '' : isBad ? ' bad' : ' warn');
 
-  // Level glow + bubble color
+  // Level glow
   levelGlow.classList.toggle('active', isLevel);
-  circleBubble.classList.toggle('leveled', isLevel);
-  vBubble.classList.toggle('leveled', Math.abs(ay) < 0.8);
-  hBubble.classList.toggle('leveled', Math.abs(ax) < 0.8);
 
   // Circle bubble labels
   cLblA.textContent = isLevel ? '✓ 0°' : angle.toFixed(1) + '°';
   cLblXY.textContent = (ax >= 0 ? '+' : '') + ax.toFixed(1) + '/' + (ay >= 0 ? '+' : '') + ay.toFixed(1);
 
-  // Circle bubble target — clamp within circle
-  const maxR = 33;
-  let bx = ax * 1.4, by = ay * 1.4;
+  // Circle bubble — clamp within circle
+  const maxR = 40; // % from center
+  let bx = ax * 1.8, by = ay * 1.8;
   const dist = Math.sqrt(bx*bx + by*by);
   if (dist > maxR) { bx = bx/dist*maxR; by = by/dist*maxR; }
-  spring.tcx = 50 + bx;
-  spring.tcy = 50 - by;
+  circleBubble.style.left = (50 + bx) + '%';
+  circleBubble.style.top = (50 - by) + '%';
 
-  // Vertical bar target — Y axis
+  // Vertical bar bubble — Y axis
   const vMax = 40;
   const vPct = Math.max(-vMax, Math.min(vMax, ay * 1.5));
   const vbar = document.getElementById('vbar');
   const vH = vbar.offsetHeight || 260;
-  const vRange = (vH / 2 - 32) / vH * 100;
-  spring.tvy = 50 - vPct / vMax * vRange;
+  const vRange = (vH / 2 - 26) / vH * 100; // max travel as %
+  vBubble.style.top = (50 - vPct / vMax * vRange) + '%';
   vLbl.textContent = (ay >= 0 ? '+' : '') + ay.toFixed(1) + '°';
 
-  // Horizontal bar target — X axis
+  // Horizontal bar bubble — X axis
   const hMax = 40;
   const hPct = Math.max(-hMax, Math.min(hMax, ax * 1.5));
   const hbar = document.getElementById('hbar');
   const hW = hbar.offsetWidth || 280;
-  const hRange = (hW / 2 - 35) / hW * 100;
-  spring.thx = 50 + hPct / hMax * hRange;
+  const hRange = (hW / 2 - 26) / hW * 100; // max travel as %
+  hBubble.style.left = (50 + hPct / hMax * hRange) + '%';
   hLbl.textContent = (ax >= 0 ? '+' : '') + ax.toFixed(1) + '°';
 
   // Beep when level
@@ -1059,11 +813,6 @@ document.addEventListener('click', () => {
 requestMotion();
 startDemo();
 btnSound.classList.add('active');
-
-// Lock screen to portrait
-if (screen.orientation && screen.orientation.lock) {
-  screen.orientation.lock('portrait').catch(() => {});
-}
 </script>
 </body>
 </html>
