@@ -33,9 +33,19 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Add device motion permission to AndroidManifest
+      - name: Generate icons from icon.png
+        run: |
+          if [ -f "icon.png" ]; then
+            echo "icon.png found, generating icons..."
+            npx @capacitor/assets generate --iconPath icon.png --android
+          else
+            echo "No icon.png found, skipping icon generation"
+          fi
+
+      - name: Add permissions and lock portrait orientation
         run: |
           sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:exported="true"|android:exported="true" android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
 
       - name: Make Gradlew executable
         run: chmod +x android/gradlew
